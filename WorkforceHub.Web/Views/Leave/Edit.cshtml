@@ -1,0 +1,42 @@
+﻿@model WorkforceHub.Core.Entities.Leave
+
+<h2>Edit Leave</h2>
+
+<form method="post">
+
+    <input asp-for="LeaveId" type="hidden" />
+
+    <div class="mb-3">
+        <label>Employee Id</label>
+        <input asp-for="EmployeeId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>From Date</label>
+        <input asp-for="FromDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>To Date</label>
+        <input asp-for="ToDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Reason</label>
+        <input asp-for="Reason" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Status</label>
+        <select asp-for="Status" class="form-control">
+            <option>Pending</option>
+            <option>Approved</option>
+            <option>Rejected</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update Leave
+    </button>
+
+</form>

@@ -1,0 +1,51 @@
+﻿@model IEnumerable<WorkforceHub.Core.Entities.Leave>
+
+<h2>Leave Requests</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Apply Leave
+</a>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Leave Id</th>
+            <th>Employee Id</th>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var leave in Model)
+        {
+            <tr>
+                <td>@leave.LeaveId</td>
+                <td>@leave.EmployeeId</td>
+                <td>@leave.FromDate.ToShortDateString()</td>
+                <td>@leave.ToDate.ToShortDateString()</td>
+                <td>@leave.Reason</td>
+                <td>@leave.Status</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@leave.LeaveId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@leave.LeaveId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

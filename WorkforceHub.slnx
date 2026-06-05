@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TestProject1WorkforceHub.Tests/WorkforceHub.Tests.csproj" Id="a9384a8e-d5e7-45a9-872e-5d0ba3a0a4a8" />
+  <Project Path="WorkforceHub.Core/WorkforceHub.Core.csproj" />
+  <Project Path="WorkforceHub.Infrastructure/WorkforceHub.Infrastructure.csproj" />
+  <Project Path="WorkforceHub.Web/WorkforceHub.Web.csproj" />
+</Solution>

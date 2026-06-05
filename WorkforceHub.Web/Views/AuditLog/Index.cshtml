@@ -1,0 +1,28 @@
+﻿@model IEnumerable<WorkforceHub.Core.Entities.AuditLog>
+
+<h2>Audit Logs</h2>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Entity</th>
+            <th>Performed By</th>
+            <th>Action Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var log in Model)
+        {
+            <tr>
+                <td>@log.Action</td>
+                <td>@log.EntityName</td>
+                <td>@log.PerformedBy</td>
+                <td>@log.ActionDate</td>
+            </tr>
+        }
+    </tbody>
+
+</table>

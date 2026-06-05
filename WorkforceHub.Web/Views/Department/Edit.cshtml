@@ -1,0 +1,26 @@
+﻿@model WorkforceHub.Core.Entities.Department
+
+@{
+    ViewData["Title"] = "Edit Department";
+}
+
+<h2>Edit Department</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="DepartmentId" />
+
+    <div class="mb-3">
+        <label class="form-label">Department Name</label>
+        <input asp-for="DepartmentName" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-warning">
+        Update Department
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

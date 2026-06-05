@@ -1,0 +1,72 @@
+﻿@model WorkforceHub.Core.Entities.Employee
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<h2>Edit Employee</h2>
+
+<form asp-action="Edit" method="post">
+
+    <!-- IMPORTANT -->
+    <input type="hidden" asp-for="EmployeeId" />
+
+    <div class="mb-3">
+        <label class="form-label">Employee Code</label>
+        <input asp-for="EmployeeCode" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">First Name</label>
+        <input asp-for="FirstName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Last Name</label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Designation</label>
+        <input asp-for="Designation" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Joining Date</label>
+        <input asp-for="JoiningDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Department</label>
+
+        <select asp-for="DepartmentId" class="form-control">
+
+            @foreach (var department in ViewBag.Departments)
+            {
+                <option value="@department.DepartmentId">
+                    @department.DepartmentName
+                </option>
+            }
+
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-warning">
+        Update Employee
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

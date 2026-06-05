@@ -1,0 +1,71 @@
+﻿@model WorkforceHub.Web.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">WorkforceHub Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card text-center border-primary mb-3">
+            <div class="card-body">
+                <h5>Total Employees</h5>
+                <h2>@Model.TotalEmployees</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center border-success mb-3">
+            <div class="card-body">
+                <h5>Total Departments</h5>
+                <h2>@Model.TotalDepartments</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center border-warning mb-3">
+            <div class="card-body">
+                <h5>Total Leaves</h5>
+                <h2>@Model.TotalLeaves</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center border-danger mb-3">
+            <div class="card-body">
+                <h5>Pending Leaves</h5>
+                <h2>@Model.PendingLeaves</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+
+<div class="mt-4">
+
+    <a asp-controller="Employee"
+       asp-action="Index"
+       class="btn btn-primary">
+        Manage Employees
+    </a>
+
+    <a asp-controller="Department"
+       asp-action="Index"
+       class="btn btn-success">
+        Manage Departments
+    </a>
+
+    <a asp-controller="Leave"
+       asp-action="Index"
+       class="btn btn-warning">
+        Manage Leaves
+    </a>
+
+</div>
